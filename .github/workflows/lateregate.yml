@@ -139,6 +139,11 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: ${{ inputs.go_version }}
+          # The newest patch of the series, not the one the runner image
+          # carries: `vuln` judges the standard library of the Go that runs it,
+          # so a security release fails the gate in every repository until
+          # the image catches up. The release workflows resolve it this way too.
+          check-latest: true
           # The module cache is worth restoring on a hosted runner, which
           # starts empty. A self-hosted runner keeps its own between jobs,
           # and restoring a tarball over it fails on every file that exists.
@@ -301,6 +306,8 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: ${{ inputs.go_version }}
+          # The newest patch, as in the first job: see the note there.
+          check-latest: true
           # The module cache is worth restoring on a hosted runner, which
           # starts empty. A self-hosted runner keeps its own between jobs,
           # and restoring a tarball over it fails on every file that exists.
@@ -374,6 +381,8 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: ${{ inputs.go_version }}
+          # The newest patch, as in the first job: see the note there.
+          check-latest: true
           # The module cache is worth restoring on a hosted runner, which
           # starts empty. A self-hosted runner keeps its own between jobs,
           # and restoring a tarball over it fails on every file that exists.
@@ -508,6 +517,8 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: ${{ inputs.go_version }}
+          # The newest patch, as in the first job: see the note there.
+          check-latest: true
           # The module cache is worth restoring on a hosted runner, which
           # starts empty. A self-hosted runner keeps its own between jobs,
           # and restoring a tarball over it fails on every file that exists.
@@ -598,6 +609,8 @@ jobs:
         if: ${{ env.RUN_GATES == 'true' }}
         with:
           go-version: ${{ inputs.go_version }}
+          # The newest patch, as in the first job: see the note there.
+          check-latest: true
           # Only a self-hosted runner gets here, and it keeps its own module
           # cache between jobs; restoring a tarball over it fails on every
           # file that exists.

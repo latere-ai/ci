@@ -252,6 +252,9 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: ${{ inputs.go_version }}
+          # The newest patch of the series, as the per-push gate resolves it:
+          # the bar here must judge the same standard library that gate does.
+          check-latest: true
           # The module cache is worth restoring on a hosted runner, which
           # starts empty. A self-hosted runner keeps its own between jobs,
           # and restoring a tarball over it fails on every file that exists.
