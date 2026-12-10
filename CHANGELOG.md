@@ -10,6 +10,15 @@ committed: the commit log already holds that.
 
 ## Unreleased
 
+### Fixed
+
+- **The per-push gate runs the newest patch of its Go series.**
+  `lateregate.yml` set up Go `1.27` from the runner image's cache. On the
+  day of a Go security release the `vuln` gate therefore failed in every
+  repository until the image caught up, while release builds already used
+  the new patch. Every Go setup in `lateregate.yml`, and the job in
+  `ci-gate-bump.yml` that runs the bar, now set `check-latest: true`.
+
 ## v1.39.0 - 2026-11-15
 
 - Built with Go 1.27.4, which fixes GO-2026-6859.
