@@ -10,6 +10,8 @@ committed: the commit log already holds that.
 
 ## Unreleased
 
+## v1.39.1 - 2026-12-11
+
 ### Fixed
 
 - **The per-push gate runs the newest patch of its Go series.**
